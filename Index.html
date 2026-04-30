@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magdaclean Lavandería | Valparaíso</title>
+  <meta name="description" content="Magdaclean Lavandería en Valparaíso. Lavado de ropa por kilo, cobertores, abrigos, almohadas, zapatillas y vestidos de fiesta. Cotiza por WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7b4bb3;
+      --primary-dark: #5f3493;
+      --secondary: #d8b4fe;
+      --accent: #25d366;
+      --bg: #fbf8ff;
+      --text: #2d2438;
+      --muted: #6f6478;
+      --white: #ffffff;
+      --card: #ffffff;
+      --border: #eadff5;
+      --shadow: 0 14px 40px rgba(69, 35, 110, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      font-size: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .menu {
+      display: flex;
+      gap: 26px;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .menu a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(0.95);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      padding: 80px 0 70px;
+      background:
+        radial-gradient(circle at top left, rgba(216,180,254,0.55), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(123,75,179,0.16), transparent 32%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: white;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.6rem);
+      line-height: 1.05;
+      margin-bottom: 20px;
+      color: var(--text);
+      letter-spacing: -1.5px;
+    }
+
+    h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .hero-card {
+      background: white;
+      border-radius: 32px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -60px;
+      top: -60px;
+      border-radius: 50%;
+      background: rgba(216,180,254,0.45);
+    }
+
+    .machine {
+      position: relative;
+      min-height: 360px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, #ffffff, #f2e7ff);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .washer {
+      width: 230px;
+      height: 285px;
+      border-radius: 30px;
+      background: white;
+      border: 8px solid #efe5fb;
+      box-shadow: 0 24px 46px rgba(80, 42, 130, 0.18);
+      position: relative;
+    }
+
+    .washer::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 78px;
+      transform: translateX(-50%);
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #dff7ff 0 38%, #8fd4f4 39% 46%, #7b4bb3 47% 50%, #f7f1ff 51% 100%);
+      border: 8px solid #6f42a2;
+    }
+
+    .washer::after {
+      content: 'Magdaclean';
+      position: absolute;
+      top: 28px;
+      left: 24px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .dots {
+      position: absolute;
+      top: 28px;
+      right: 24px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--secondary);
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card,
+    .price-card,
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 10px 28px rgba(69,35,110,0.08);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: #f0e5ff;
+      color: var(--primary-dark);
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3,
+    .price-card h3,
+    .contact-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p,
+    .contact-card p {
+      color: var(--muted);
+    }
+
+    .prices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .price-card {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .price-card strong {
+      color: var(--primary-dark);
+      font-size: 1.18rem;
+      white-space: nowrap;
+    }
+
+    .offer {
+      background: linear-gradient(135deg, #7b4bb3, #9f6bd6);
+      color: white;
+    }
+
+    .offer strong,
+    .offer p {
+      color: white;
+    }
+
+    .note {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .location {
+      background: white;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-list {
+      margin: 22px 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .map-box {
+      min-height: 380px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      min-height: 380px;
+    }
+
+    .cta {
+      padding: 76px 0;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      max-width: 650px;
+      margin: 0 auto 26px;
+      color: rgba(255,255,255,0.86);
+    }
+
+    footer {
+      background: #261a35;
+      color: white;
+      padding: 28px 0;
+      text-align: center;
+    }
+
+    footer p {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.92rem;
+    }
+
+    .floating-wsp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 200;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 1.85rem;
+      box-shadow: 0 16px 32px rgba(37, 211, 102, 0.38);
+      transition: 0.25s ease;
+    }
+
+    .floating-wsp:hover {
+      transform: scale(1.06);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features,
+      .prices-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .menu {
+        display: none;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .hero {
+        padding-top: 48px;
+      }
+
+      .features,
+      .prices-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .price-card {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav .btn {
+        display: none;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="logo">
+        <span class="logo-icon">✦</span>
+        <span>Magdaclean</span>
+      </a>
+      <nav class="menu">
+        <a href="#servicios">Servicios</a>
+        <a href="#precios">Valores</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="btn btn-whatsapp" href="https://wa.me/56990551951?text=Hola%20Magdaclean,%20quiero%20cotizar%20un%20servicio%20de%20lavander%C3%ADa" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Lavandería en Valparaíso</span>
+          <h1>Tu ropa limpia, fresca y bien cuidada en <span>Magdaclean</span></h1>
+          <p>Lavamos ropa por kilo, cobertores, abrigos, almohadas, zapatillas y prendas especiales. Atención rápida, precios claros y contacto directo por WhatsApp.</p>
+          <div class="hero-actions">
+            <a class="btn btn-whatsapp" href="https://wa.me/56990551951?text=Hola%20Magdaclean,%20quiero%20cotizar%20un%20servicio%20de%20lavander%C3%ADa" target="_blank" rel="noopener">💬 Cotizar por WhatsApp</a>
+            <a class="btn btn-outline" href="#precios">Ver valores</a>
+          </div>
+          <div class="info-row">
+            <span>📍 Condell 1554, Local 39, Valparaíso</span>
+            <span>🧺 Lavado profesional</span>
+            <span>✨ Prendas cuidadas</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="machine">
+            <div class="washer">
+              <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-title">
+          <h2>Nuestros servicios</h2>
+          <p>Soluciones de lavandería para el día a día y para prendas que necesitan un cuidado especial.</p>
+        </div>
+        <div class="features">
+          <div class="feature-card">
+            <div class="feature-icon">🧺</div>
+            <h3>Ropa por kilo</h3>
+            <p>Lavado práctico para tu ropa diaria hasta 5 kilos.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🛏️</div>
+            <h3>Cobertores</h3>
+            <p>Lavado de cobertores delgados, gruesos y chiporro.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🧥</div>
+            <h3>Abrigos</h3>
+            <p>Limpieza de abrigos cortos y largos con cuidado especial.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🛋️</div>
+            <h3>Almohadas</h3>
+            <p>Lavado de almohadas chicas y grandes.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">👟</div>
+            <h3>Zapatillas</h3>
+            <p>Limpieza para dejar tus zapatillas listas para usar.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">👗</div>
+            <h3>Vestidos de fiesta</h3>
+            <p>Cuidado para prendas delicadas y ocasiones especiales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="precios">
+      <div class="container">
+        <div class="section-title">
+          <h2>Valores</h2>
+          <p>Precios claros para que puedas cotizar fácilmente antes de visitarnos.</p>
+        </div>
+
+        <div class="prices-grid">
+          <div class="price-card"><p>Ropa hasta 5 kilos</p><strong>$5.000</strong></div>
+          <div class="price-card"><p>Cobertor 1 plaza y 1/2</p><strong>$7.500</strong></div>
+          <div class="price-card offer"><p>Cobertor 2 plazas delgado</p><strong>$7.500</strong></div>
+          <div class="price-card"><p>Cobertor 2 plazas grueso</p><strong>$9.000</strong></div>
+          <div class="price-card"><p>Cobertor 1 plaza y 1/2 chiporro</p><strong>$9.500</strong></div>
+          <div class="price-card"><p>Cobertor 2 plazas chiporro delgado</p><strong>$11.500</strong></div>
+          <div class="price-card"><p>Cobertor 2 plazas chiporro grueso</p><strong>$14.500</strong></div>
+          <div class="price-card"><p>Abrigo corto</p><strong>$6.000</strong></div>
+          <div class="price-card"><p>Abrigo largo</p><strong>$8.000</strong></div>
+          <div class="price-card"><p>Almohada chica</p><strong>$2.500</strong></div>
+          <div class="price-card"><p>Almohada grande</p><strong>$4.000</strong></div>
+          <div class="price-card"><p>Zapatillas</p><strong>$4.000</strong></div>
+          <div class="price-card"><p>Vestido de fiesta</p><strong>$10.000</strong></div>
+        </div>
+        <p class="note">Para confirmar disponibilidad o resolver dudas, escríbenos directamente por WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="section location" id="ubicacion">
+      <div class="container location-grid">
+        <div class="contact-card" id="contacto">
+          <h2>Visítanos o cotiza por WhatsApp</h2>
+          <p>Estamos ubicados en el centro de Valparaíso. Puedes escribirnos antes de venir para consultar por tu servicio.</p>
+          <div class="contact-list">
+            <div class="contact-item">📍 <span>Segundo Piso - Condell 1554, Local 39, Valparaíso</span></div>
+            <div class="contact-item">📱 <span>+56 9 9055 1951</span></div>
+            <div class="contact-item">💬 <span>Atención y cotización directa por WhatsApp</span></div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-whatsapp" href="https://wa.me/56990551951?text=Hola%20Magdaclean,%20quiero%20cotizar%20un%20servicio%20de%20lavander%C3%ADa" target="_blank" rel="noopener">Enviar WhatsApp</a>
+            <a class="btn btn-primary" href="https://www.google.com/maps/place/Segundo+Piso+-+Condell+1554,+Local+39,+2360000+Valpara%C3%ADso" target="_blank" rel="noopener">Abrir Google Maps</a>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            src="https://www.google.com/maps?q=Condell%201554%20Local%2039%20Valpara%C3%ADso&output=embed"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>¿Necesitas lavar hoy?</h2>
+        <p>Escríbenos y consulta por ropa, cobertores, abrigos, almohadas, zapatillas o vestidos de fiesta.</p>
+        <a class="btn btn-whatsapp" href="https://wa.me/56990551951?text=Hola%20Magdaclean,%20quiero%20cotizar%20un%20servicio%20de%20lavander%C3%ADa" target="_blank" rel="noopener">💬 Cotizar ahora</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Magdaclean Lavandería</strong>
+      <p>Condell 1554, Local 39, Segundo Piso, Valparaíso · WhatsApp +56 9 9055 1951</p>
+    </div>
+    <div style="margin-top:14px; font-size:0.95rem; color:rgba(255,255,255,0.7);">
+        ¿Necesitas tu Página Web para tu local? comunícate al número +56946692817
+      </div>
+    </div>
+  </footer>
+
+  <a class="floating-wsp" href="https://wa.me/56990551951?text=Hola%20Magdaclean,%20quiero%20cotizar%20un%20servicio%20de%20lavander%C3%ADa" target="_blank" rel="noopener" aria-label="WhatsApp Magdaclean">💬</a>
+</body>
+</html>
